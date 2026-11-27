@@ -381,9 +381,22 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
     @Override
     public LinkedListTabulatedFunction clone() {
         LinkedListTabulatedFunction copy = new LinkedListTabulatedFunction();
-        for (FunctionPoint point : this) {
-            copy.addNodeToTail().val = new FunctionPoint(point);
+
+        FunctionNode sourceNode = head.next;
+        FunctionNode previousCopyNode = copy.head;
+
+        while (sourceNode != head) {
+            FunctionNode copyNode = new FunctionNode(sourceNode.val.clone());
+
+            previousCopyNode.next = copyNode;
+            copyNode.prev = previousCopyNode;
+            previousCopyNode = copyNode;
+            sourceNode = sourceNode.next;
+            copy.pointsCount++;
         }
+        previousCopyNode.next = copy.head;
+        copy.head.prev = previousCopyNode;
+        copy.resetCache();
         return copy;
     }
 

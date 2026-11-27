@@ -63,6 +63,10 @@ public class FunctionPoint implements Serializable, Cloneable {
 
     @Override
     public FunctionPoint clone() {
-        return new FunctionPoint(this);
+        try {
+            return (FunctionPoint) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 }
