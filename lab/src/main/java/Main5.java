@@ -52,7 +52,7 @@ public class Main5 {
 
         // 4. Тестирование clone()
         System.out.println("\n4. clone():");
-        FunctionPoint clone = p1.clone();
+        FunctionPoint clone = (FunctionPoint) p1.clone();
         System.out.println("   p1.equals(clone): " + p1.equals(clone) + " (ожидается true)");
         System.out.println("   p1 == clone: " + (p1 == clone) + " (ожидается false - разные ссылки)");
         
@@ -146,8 +146,8 @@ public class Main5 {
 
         // Клонирование через интерфейс TabulatedFunction
         System.out.println("\nКлонирование через интерфейс:");
-        TabulatedFunction arrayClone = arrayFunc.clone();
-        TabulatedFunction linkedClone = linkedFunc.clone();
+        TabulatedFunction arrayClone = (TabulatedFunction) arrayFunc.clone();
+        TabulatedFunction linkedClone = (TabulatedFunction) linkedFunc.clone();
         
         System.out.println("arrayFunc.equals(arrayClone): " + arrayFunc.equals(arrayClone) + " (ожидается true)");
         System.out.println("linkedFunc.equals(linkedClone): " + linkedFunc.equals(linkedClone) + " (ожидается true)");
@@ -214,7 +214,7 @@ public class Main5 {
      * @throws InappropriateFunctionPointException 
      */
     private static void testDeepClone(TabulatedFunction original, String funcType) throws InappropriateFunctionPointException {
-        TabulatedFunction clone = original.clone();
+        TabulatedFunction clone = (TabulatedFunction) original.clone();
         System.out.println("   " + funcType + ".equals(clone): " + original.equals(clone) + " (ожидается true)");
 
         // Изменение оригинала для проверки независимости клона
@@ -243,7 +243,7 @@ public class Main5 {
      */
     private static void testLinkedListDeepClone(FunctionPoint[] points) throws InappropriateFunctionPointException {
         TabulatedFunction original = new LinkedListTabulatedFunction(points);
-        TabulatedFunction clone = original.clone();
+        TabulatedFunction clone = (TabulatedFunction) original.clone();
 
         System.out.println("   original.equals(clone): " + original.equals(clone) + " (ожидается true)");
 

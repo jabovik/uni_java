@@ -379,25 +379,31 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
     }
 
     @Override
-    public LinkedListTabulatedFunction clone() {
-        LinkedListTabulatedFunction copy = new LinkedListTabulatedFunction();
+    public Object clone() {
+        try {
+            LinkedListTabulatedFunction copy = (LinkedListTabulatedFunction) super.clone();
+            copy.head = new FunctionNode();
+            copy.head.next = copy.head;
+            copy.head.prev = copy.head;
+            copy.pointsCount = 0;
 
-        FunctionNode sourceNode = head.next;
-        FunctionNode previousCopyNode = copy.head;
-
-        while (sourceNode != head) {
-            FunctionNode copyNode = new FunctionNode(sourceNode.val.clone());
-
-            previousCopyNode.next = copyNode;
-            copyNode.prev = previousCopyNode;
-            previousCopyNode = copyNode;
-            sourceNode = sourceNode.next;
-            copy.pointsCount++;
+            FunctionNode sourceNode = head.next;
+            FunctionNode previousCopyNode = copy.head;
+            while (sourceNode != head) {
+                FunctionNode copyNode = new FunctionNode((FunctionPoint) sourceNode.val.clone());
+                previousCopyNode.next = copyNode;
+                copyNode.prev = previousCopyNode;
+                previousCopyNode = copyNode;
+                sourceNode = sourceNode.next;
+                copy.pointsCount++;
+            }
+            previousCopyNode.next = copy.head;
+            copy.head.prev = previousCopyNode;
+            copy.resetCache();
+            return copy;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
         }
-        previousCopyNode.next = copy.head;
-        copy.head.prev = previousCopyNode;
-        copy.resetCache();
-        return copy;
     }
 
     public static class LinkedListTabulatedFunctionFactory implements TabulatedFunctionFactory{

@@ -328,11 +328,17 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable {
     }
 
     @Override
-    public ArrayTabulatedFunction clone() {
-        // копирование исключает пустые точки после deletePoint
-        FunctionPoint[] copy = new FunctionPoint[pointsCount];
-        System.arraycopy(points, 0, copy, 0, pointsCount);
-        return new ArrayTabulatedFunction(copy);
+    public Object clone() {
+        try {
+            ArrayTabulatedFunction copy = (ArrayTabulatedFunction) super.clone();
+            copy.points = new FunctionPoint[pointsCount];
+            for (int i = 0; i < pointsCount; i++) {
+                copy.points[i] = (FunctionPoint) points[i].clone();
+            }
+            return copy;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
     
     public static class ArrayTabulatedFunctionFactory implements TabulatedFunctionFactory{

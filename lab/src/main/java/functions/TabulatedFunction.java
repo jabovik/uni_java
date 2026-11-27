@@ -20,5 +20,5 @@ public interface TabulatedFunction extends Iterable<FunctionPoint>, Function, Cl
 
     void addPoint(FunctionPoint point) throws InappropriateFunctionPointException;
 
-    TabulatedFunction clone();
+    Object clone();
 }
