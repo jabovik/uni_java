@@ -380,7 +380,12 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
 
     @Override
     public Object clone() {
-            LinkedListTabulatedFunction copy = new LinkedListTabulatedFunction();
+        try {
+            LinkedListTabulatedFunction copy = (LinkedListTabulatedFunction) super.clone();
+            copy.head = new FunctionNode();
+            copy.head.next = copy.head;
+            copy.head.prev = copy.head;
+            copy.pointsCount = 0;
 
             FunctionNode sourceNode = head.next;
             FunctionNode previousCopyNode = copy.head;
@@ -396,7 +401,10 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
             copy.head.prev = previousCopyNode;
             copy.resetCache();
             return copy;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
         }
+    }
 
     public static class LinkedListTabulatedFunctionFactory implements TabulatedFunctionFactory{
 
