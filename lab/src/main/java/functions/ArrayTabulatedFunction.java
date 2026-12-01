@@ -310,7 +310,7 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable {
             }
         } else {
             for (int i = 0; i < getPointsCount(); i++) {
-                if (!getPoint(i).equals(other.getPoint(i))) {
+                if (!points[i].equals(other.getPoint(i))) {
                     return false;
                 }
             }

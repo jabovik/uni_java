@@ -354,16 +354,22 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
         }
         if (other instanceof LinkedListTabulatedFunction) {
             LinkedListTabulatedFunction otherList = (LinkedListTabulatedFunction) other;
+            FunctionNode node1 = head.next;
+            FunctionNode node2 = otherList.head.next;
             for (int i = 0; i < pointsCount; i++) {
-                if (!getNodeByIndex(i).val.equals(otherList.getNodeByIndex(i).val)) {
+                if (!node1.val.equals(node2.val)) {
                     return false;
                 }
+                node1 = node1.next;
+                node2 = node2.next;
             }
         } else {
+            FunctionNode node1 = head.next;
             for (int i = 0; i < getPointsCount(); i++) {
-                if (!getPoint(i).equals(other.getPoint(i))) {
+                if (!node1.val.equals(other.getPoint(i))) {
                     return false;
                 }
+                node1 = node1.next;
             }
         }
         return true;
