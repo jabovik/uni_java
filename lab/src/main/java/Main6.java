@@ -28,8 +28,10 @@ public class Main6 {
         simpleThreads();
 
         // Задание 4: Сложные потоки с семафором и прерыванием
+        /*
         System.out.println("\nЗАДАНИЕ 4: СЛОЖНЫЕ ПОТОКИ (SEMAPHORE + INTERRUPT)");
         complicatedThreads();
+        */
     }
 
     /**
@@ -131,6 +133,8 @@ public class Main6 {
      * Задание 4: Сложная многопоточность с семафором и принудительным прерыванием.
      * Демонстрирует корректную обработку interrupt().
      */
+
+    /*
     private static void complicatedThreads() {
         Task task = new Task(100);  // 100 заданий
         Semaphore semaphore = new Semaphore();
@@ -157,4 +161,5 @@ public class Main6 {
         System.out.println("⏹️ Запрошено прерывание потоков через 50мс");
         System.out.println();
     }
+        */
 }

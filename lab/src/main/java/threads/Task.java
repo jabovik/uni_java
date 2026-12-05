@@ -1,5 +1,4 @@
 package threads;
-import functions.Functions;
 import functions.Function;
 
 public class Task {
