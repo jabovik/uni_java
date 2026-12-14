@@ -29,4 +29,25 @@ public final class Functions {
     public static Function composition(Function f1, Function f2) {
         return new Composition(f1, f2);
     }
+    // Метод вычисления интеграла методом трапеций
+    public static double integrate(Function f, double leftBorder, double rightBorder, double step){
+        if(leftBorder < f.getLeftDomainBorder() || rightBorder > f.getRightDomainBorder()){
+            throw new IllegalArgumentException("Borders are out of function domain");
+        }
+        if(leftBorder > rightBorder){
+            throw new IllegalArgumentException("Left border is greater than right border");
+        }
+        if(step <= 0){
+            throw new IllegalArgumentException("Step must be positive");
+        }
+        if(step > (rightBorder - leftBorder)){
+            throw new IllegalArgumentException("Step is too large for the given interval");
+        }
+        double sum = 0;
+        for(double x = leftBorder; x < rightBorder; x += step){
+            double maxStep = Math.min(step, rightBorder - x);
+            sum += (f.getFunctionValue(x) + f.getFunctionValue(x + maxStep)) * maxStep / 2;
+        }
+        return sum;
+    }
 }
