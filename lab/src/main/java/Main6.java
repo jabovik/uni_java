@@ -28,10 +28,8 @@ public class Main6 {
         simpleThreads();
 
         // Задание 4: Сложные потоки с семафором и прерыванием
-        /*
         System.out.println("\nЗАДАНИЕ 4: СЛОЖНЫЕ ПОТОКИ (SEMAPHORE + INTERRUPT)");
         complicatedThreads();
-        */
     }
 
     /**
@@ -134,7 +132,6 @@ public class Main6 {
      * Демонстрирует корректную обработку interrupt().
      */
 
-    /*
     private static void complicatedThreads() {
         Task task = new Task(100);  // 100 заданий
         Semaphore semaphore = new Semaphore();
@@ -142,6 +139,9 @@ public class Main6 {
         // Создание продвинутых потоков
         Generator generator = new Generator(task, semaphore);
         Integrator integrator = new Integrator(task, semaphore);
+
+        //generator.setPriority(Thread.NORM_PRIORITY);
+        //integrator.setPriority(Thread.MAX_PRIORITY);
 
         System.out.println("Запуск сложных потоков с семафором...");
         generator.start();
@@ -161,5 +161,4 @@ public class Main6 {
         System.out.println("⏹️ Запрошено прерывание потоков через 50мс");
         System.out.println();
     }
-        */
 }
